@@ -10,9 +10,11 @@ public class Main extends GameApp {
     private double playerXSpeed = 0;
     private final double finalSpeed = 1.5;
     private Toast[] toast;
+    private Moon moon;
     private int points;
     private Label scoreLabel;
     private Label message;
+    private boolean won = false;
     
     @Override public void settings() {
         padding(20);
@@ -23,12 +25,13 @@ public class Main extends GameApp {
         scoreLabel = new Label("");
         message = new Label("");
         player = new Player(80, 280);
+        moon = new Moon(180, 40);
         toast = new Toast[] {
-            new Toast(128, 215),
-            new Toast(328, 315),
-            new Toast(214, 124),
-            new Toast(514, 115),
-            new Toast(412, 158)
+            new Toast(128, 315),
+            new Toast(328, 415),
+            new Toast(214, 224),
+            new Toast(514, 215),
+            new Toast(412, 258)
         };
         scoreLabel.setText("Score: 0");
         message.setText("Collect all " + toast.length + " toasts, then give it to the moon.");
@@ -64,6 +67,9 @@ public class Main extends GameApp {
             }
             if (points == toast.length) {
                 message.setText("Give the toasts to the moon!!!");
+                if (moon.touches(player)){
+                    won = true;
+                }
             }
         }
     }
@@ -74,7 +80,12 @@ public class Main extends GameApp {
         for (Toast each : toast){
             each.draw(this);
         }
+        moon.draw(this);
         player.draw(this);
+        if (won){
+            textSize(20);
+            text("You Won!", 30, 30);
+        }
     }
 
     public static void main(String[] args) { launch(args); }
