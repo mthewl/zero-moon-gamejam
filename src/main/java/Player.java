@@ -25,12 +25,12 @@ public class Player {
         return (y >= canvasHeight - size);
     }
 
-    public boolean touches(double otherX, double otherY, double otherSize){
-        return x + size >= otherX && x <= otherX + otherSize && y + size >= otherY && y <= otherY + otherSize;
-    }
-
     public void setFlying(boolean fly){
         this.isFlying = fly;
+    }
+    
+    public boolean touches(double otherX, double otherY, double otherSize){
+        return x + size >= otherX && x <= otherX + otherSize && y + size >= otherY && y <= otherY + otherSize;
     }
 
     public void draw(GameApp app){

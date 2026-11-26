@@ -1,6 +1,8 @@
 import zero.GameApp;
 import zero.Color;
 import zero.Key;
+import zero.ui.Label;
+import zero.ui.Row;
 
 public class Main extends GameApp {
     private Player player;
@@ -8,13 +10,18 @@ public class Main extends GameApp {
     private double playerXSpeed = 0;
     private final double finalSpeed = 1.5;
     private Toast[] toast;
-
+    private int points;
+    private Label scoreLabel;
+    private Label message;
+    
     @Override public void settings() {
         padding(20);
         size(640, 480);
     }
 
     public void setup() {
+        scoreLabel = new Label("");
+        message = new Label("");
         player = new Player(80, 280);
         toast = new Toast[] {
             new Toast(128, 215),
@@ -23,6 +30,9 @@ public class Main extends GameApp {
             new Toast(514, 115),
             new Toast(412, 158)
         };
+        scoreLabel.setText("Score: 0");
+        message.setText("Collect all " + toast.length + " toasts, then give it to the moon.");
+        controls(new Row(12, scoreLabel, message));
     }
 
     @Override public void update(double seconds){
@@ -46,6 +56,16 @@ public class Main extends GameApp {
         }
         horizontal += playerXSpeed;
         player.update(horizontal, vertical, seconds, width(), height());
+         for (Toast each : toast) {
+            if (!each.isCollected() && each.touches(player)) {
+                each.collect();
+                points++;
+                scoreLabel.setText("Toasts: " + points);
+            }
+            if (points == toast.length) {
+                message.setText("Give the toasts to the moon!!!");
+            }
+        }
     }
 
     @Override public void draw() {

@@ -4,7 +4,7 @@ import zero.GameApp;
 public class Toast {
     private final double x;
     private final double y;
-    private final double  size = 24;
+    private final double size = 24;
     private boolean collected;
 
     public Toast(double x, double y){
@@ -14,6 +14,10 @@ public class Toast {
 
     public boolean isCollected() { 
         return collected;
+    }
+    
+    public boolean touches(Player player) { 
+        return player.touches(x, y, size); 
     }
 
     public void collect() { 
