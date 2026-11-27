@@ -27,6 +27,7 @@ public class Toast {
     public void draw(GameApp app) {
         if (collected) return;
         app.fill(Color.rgb(144, 121, 85));
-        app.rect(x, y, size, size);
+        app.rect(x + 2, y, size - 4, size);
+        app.rect(x, y, size, size - 18);
     }
 }

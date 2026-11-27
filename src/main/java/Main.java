@@ -35,7 +35,7 @@ public class Main extends GameApp {
         };
         scoreLabel.setText("Score: 0");
         message.setText("Collect all " + toast.length + " toasts, then give it to the moon.");
-        controls(new Row(12, scoreLabel, message));
+        controls(new Row(22, scoreLabel, message));
     }
 
     @Override public void update(double seconds){
@@ -82,9 +82,11 @@ public class Main extends GameApp {
         }
         moon.draw(this);
         player.draw(this);
+        textSize(20);
         if (won){
-            textSize(20);
-            text("You Won!", 30, 30);
+            text("You Won!", 20, 30);
+        } else {
+            text("Use Arrow Keys to Move", 20, 30);
         }
     }
 
